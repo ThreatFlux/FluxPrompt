@@ -97,7 +97,7 @@ jobs:
       actions: write # Dispatch release.yml on the GITHUB_TOKEN fallback path.
       contents: write # Version bump commit, tag and GitHub release on the fallback path.
       pull-requests: write # Release pull requests in create-pr mode.
-    uses: ThreatFlux/github_actions/.github/workflows/reusable-auto-release.yml@bbc82d897b1d4312a8393bf9ea1797ab3c51d464 # reviewed release correction and signed runtime pin
+    uses: ThreatFlux/github_actions/.github/workflows/reusable-auto-release.yml@1c96491669c39b9c89516edf2102abb6c175b501 # reviewed release correction and signed runtime pin
     with:
       bump: ${{ github.event.inputs.version_bump || 'auto' }}
       # Only a manual dispatch can request a dry run; workflow_run always releases.
