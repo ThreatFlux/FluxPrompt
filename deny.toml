@@ -48,9 +48,9 @@ deny = [
 
 # Required transitive version splits. Keep these exact so new duplication fails CI.
 skip = [
-    { name = "hashbrown", version = "0.14.5", reason = "dashmap 6 uses hashbrown 0.14 while indexmap uses 0.17" },
-    { name = "syn", version = "2.0.119", reason = "several stable proc-macro dependencies have not migrated to syn 3" },
-    { name = "windows-link", version = "0.2.1", reason = "dashmap 6.2.1 (latest) uses parking_lot_core 0.9 and the rustix/mio/socket2 graph caps windows-sys below 0.62, both on windows-link 0.2, while tokio 1.55 uses windows-link 0.101" },
+    { name = "hashbrown", version = "=0.14.5", reason = "dashmap 6 uses hashbrown 0.14 while indexmap uses 0.17" },
+    { name = "syn", version = "=2.0.119", reason = "several stable proc-macro dependencies have not migrated to syn 3" },
+    { name = "windows-link", version = "=0.2.1", reason = "dashmap 6.2.1 (latest) uses parking_lot_core 0.9 and the rustix/mio/socket2 graph caps windows-sys below 0.62, both on windows-link 0.2, while tokio 1.55 uses windows-link 0.101" },
 ]
 
 # Similarly named crates that are allowed to coexist
