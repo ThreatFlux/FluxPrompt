@@ -21,13 +21,13 @@ hooks-install:
 install-tools:
 	@echo "📦 Installing required tools..."
 	@cargo install --locked cargo-audit --version 0.23.0
-	@cargo install --locked cargo-outdated --version 0.19.0
-	@cargo install --locked cargo-deny --version 0.20.2
-	@cargo install --locked cargo-llvm-cov --version 0.9.1
+	@cargo install --locked cargo-outdated --version 0.20.0
+	@cargo install --locked cargo-deny --version 0.22.3
+	@cargo install --locked cargo-llvm-cov --version 0.9.4
 	@cargo install --locked cargo-deadlinks --version 0.8.1
 	@cargo install --locked cargo-geiger --version 0.14.0
-	@cargo install --locked cargo-supply-chain --version 0.3.8
-	@cargo install --locked cargo-semver-checks --version 0.51.0
+	@cargo install --locked cargo-supply-chain --version 0.3.9
+	@cargo install --locked cargo-semver-checks --version 0.52.0
 	@cargo install --locked cargo-cyclonedx --version 0.5.10
 	@echo "✅ Tools installed"
 

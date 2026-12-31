@@ -41,7 +41,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "26.13.1"
+          node-version: "26.15.1"
 
       - name: Lint Markdown
         run: npx --yes markdownlint-cli2@0.24.1
@@ -201,7 +201,7 @@ jobs:
       - name: Install cargo-llvm-cov
         uses: taiki-e/install-action@fe39cc19c8f6b1bc171c48a13a5da942d7cdecbd # v2.91.13
         with:
-          tool: cargo-llvm-cov@0.9.1
+          tool: cargo-llvm-cov@0.9.4
 
       - name: Generate code coverage
         run: cargo llvm-cov --locked --workspace --lcov --output-path lcov.info
@@ -212,7 +212,7 @@ jobs:
           use_oidc: true
           files: lcov.info
           fail_ci_if_error: false
-          version: "v11.3.2"
+          version: "v11.4.0"
 
   benchmarks:
     name: Benchmarks
