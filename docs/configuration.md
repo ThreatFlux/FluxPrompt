@@ -76,7 +76,7 @@ fn application_policy() -> Result<DetectionConfig, Box<dyn std::error::Error>> {
 | `security_level` | Adjusts enabled built-in categories, weights, and decision thresholds |
 | `severity_level` | Legacy input. The builder and deserialization use it only when no `security_level` is given; in a `DetectionConfig` struct literal, `Some` overrides `security_level` |
 | `response_strategy` | Selects the text returned in `mitigated_prompt` for a flagged input |
-| `pattern_config` | Selects built-in categories/custom regexes and sets the maximum compiled pattern count. `case_sensitive` mainly affects custom regexes, because most built-in rules set `(?i)` themselves |
+| `pattern_config` | Selects built-in categories/custom regexes and sets the maximum compiled pattern count. `case_sensitive: true` makes custom regexes case-sensitive and removes the leading `(?i)` from built-in rules, so built-in rules also match case-sensitively. An inline flag written inside a custom regex still applies |
 | `semantic_config.enabled` | Enables extra keyword-and-structure heuristics |
 | `semantic_config.similarity_threshold` | Thresholds those extra heuristic results |
 | `semantic_config.max_context_length` | Limits the text examined by those checks |

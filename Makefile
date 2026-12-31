@@ -170,11 +170,11 @@ bench:
 msrv:
 	@echo "🦀 Checking MSRV ($(RUST_MSRV))..."
 	@if rustup toolchain list | grep -q "$(RUST_MSRV)"; then \
-		cargo +$(RUST_MSRV) check --locked --all-targets; \
+		RUSTFLAGS="-D warnings" cargo +$(RUST_MSRV) check --locked --all-targets; \
 	else \
 		echo "⚠️  MSRV toolchain $(RUST_MSRV) not installed. Installing..."; \
 		rustup toolchain install $(RUST_MSRV) --component rustfmt,clippy; \
-		cargo +$(RUST_MSRV) check --locked --all-targets; \
+		RUSTFLAGS="-D warnings" cargo +$(RUST_MSRV) check --locked --all-targets; \
 	fi
 	@echo "✅ MSRV check complete"
 

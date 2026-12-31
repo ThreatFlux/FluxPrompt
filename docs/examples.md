@@ -61,7 +61,7 @@ Prerequisites:
 
 1. Install and start Ollama separately.
 2. Make its API available at `http://localhost:11434`.
-3. Ensure the example's default model, `qwen3:8b`, exists locally, or change `default_model` in the source.
+3. Ensure the example's default model, `qwen3:8b`, exists locally, or change `default_model` in the source; the example's requests use that default.
 4. Review the code before exposing any listener or model to untrusted traffic.
 
 Run:
