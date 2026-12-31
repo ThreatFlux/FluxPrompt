@@ -4,6 +4,10 @@ Notable user-visible changes are recorded here. This project uses the structure 
 
 ## [Unreleased]
 
+### Changed
+
+- Raise the minimum versions of `serde_json` (1.0.158), `thiserror` (2.0.28), and `uuid` (1.30.1).
+
 ## [0.2.8] - 2026-12-28
 
 ### Changed
