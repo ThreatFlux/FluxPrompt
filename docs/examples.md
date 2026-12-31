@@ -61,7 +61,7 @@ Prerequisites:
 
 1. Install and start Ollama separately.
 2. Make its API available at `http://localhost:11434`.
-3. Ensure the example's configured model exists locally.
+3. Ensure the example's default model, `qwen3:8b`, exists locally, or change `default_model` in the source.
 4. Review the code before exposing any listener or model to untrusted traffic.
 
 Run:
@@ -109,7 +109,7 @@ Treat any rates or timing printed by a demonstration as fixture outcomes, not ge
 
 - Replace fixture policy with your own threat model and evaluation set.
 - Validate configuration before constructing or updating a detector.
-- Pin the FluxPrompt Git revision.
+- Commit `Cargo.lock` so the FluxPrompt version is fixed.
 - Remove raw prompt logging and demo output.
 - Add service-level request, concurrency, and rate limits.
 - Keep tools least-privileged and validate every consequential action.

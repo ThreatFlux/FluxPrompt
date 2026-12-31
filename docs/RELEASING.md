@@ -5,9 +5,9 @@ This runbook describes the current GitHub Actions workflows for the published `f
 ## Release Contract
 
 - `Cargo.toml` is the package-version source of truth.
-- Release tags use `v<package-version>`, for example `v0.2.0`, and must be annotated tags whose commit is on `main`.
+- Release tags use `v<package-version>`, for example `v1.2.3`, and must be annotated tags whose commit is on `main`.
 - The release workflow publishes one Rust library crate with crates.io trusted publishing.
-- It does not build or attach platform binaries. It compiles and tests the library on every supported target and attaches the verified `.crate` archive, its file list, a CycloneDX SBOM, and a SHA-256 checksum for the crate and the SBOM to the GitHub release. The crate and the SBOM also get a signed build provenance attestation.
+- It does not build or attach platform binaries. It compiles the library for every supported target, runs its tests on each native target (the x86_64 musl target is build-only), and attaches the verified `.crate` archive, its file list, a CycloneDX SBOM, and a SHA-256 checksum for the crate and the SBOM to the GitHub release. The crate and the SBOM also get a signed build provenance attestation.
 - crates.io releases cannot be deleted; a defective version can only be yanked and superseded.
 
 ## Required Access
@@ -39,8 +39,7 @@ For Auto Release, let the `automation/release` pull request carry the version bu
    cargo test --doc
    RUSTDOCFLAGS="-D warnings" cargo doc --no-deps
    cargo build --examples
-   python3 scripts/check_docs.py
-   npx --yes markdownlint-cli2@0.23.3
+   make markdownlint
    python3 scripts/check_package.py
    cargo package --locked
    cargo publish --dry-run --locked
@@ -95,8 +94,9 @@ A maintainer can release without Auto Release by pushing an annotated tag for th
 1. Verify the release commit and create the annotated tag if it does not exist:
 
    ```bash
-   git tag -s v0.2.0 -m "Release v0.2.0"
-   git push origin v0.2.0
+   VERSION=x.y.z
+   git tag -s "v$VERSION" -m "Release v$VERSION"
+   git push origin "v$VERSION"
    ```
 
    If signed tags are not part of the project's established key-management process, use an annotated tag (`git tag -a`) rather than inventing an unverifiable signing identity.
@@ -113,9 +113,10 @@ If GitHub did not create a run for the tag, first confirm that no release run is
 3. Confirm the GitHub release points to the immutable tag and has accurate notes, then verify an attached asset and its attestation:
 
    ```bash
-   gh release download v0.2.1 --repo ThreatFlux/FluxPrompt --pattern 'fluxprompt-0.2.1.crate*'
-   sha256sum --check fluxprompt-0.2.1.crate.sha256
-   gh attestation verify fluxprompt-0.2.1.crate --repo ThreatFlux/FluxPrompt
+   VERSION=x.y.z
+   gh release download "v$VERSION" --repo ThreatFlux/FluxPrompt --pattern "fluxprompt-$VERSION.crate*"
+   sha256sum --check "fluxprompt-$VERSION.crate.sha256"
+   gh attestation verify "fluxprompt-$VERSION.crate" --repo ThreatFlux/FluxPrompt
    ```
 
 4. Announce only capabilities and compatibility supported by the shipped source and documentation.

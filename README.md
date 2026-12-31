@@ -19,9 +19,21 @@ Applications can call FluxPrompt to analyze text before sending it to an LLM or 
 
 FluxPrompt is an early-stage `0.2.x` library. Detection is fallible policy input, not a security boundary: it can miss attacks and flag benign text. Deploy it as one layer alongside authorization, least-privilege tools, output validation, monitoring, and application-specific tests. Read the [threat model](docs/threat-model.md) before using it in a security-sensitive path.
 
+## Table of Contents
+
+- [Quick Start](#quick-start)
+- [How It Works](#how-it-works)
+- [Configuration](#configuration)
+- [Results and Enforcement](#results-and-enforcement)
+- [Security Model](#security-model)
+- [Examples](#examples)
+- [Documentation](#documentation)
+- [Development](#development)
+- [License](#license)
+
 ## Quick Start
 
-FluxPrompt 0.2.1 requires Rust 1.97.1 or later. Add FluxPrompt and Tokio to your application:
+FluxPrompt requires Rust 1.97.1 or later. Add FluxPrompt and Tokio to your application:
 
 ```toml
 [dependencies]
@@ -29,8 +41,8 @@ fluxprompt = "0.2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
-Applications should commit `Cargo.lock`. Consumers that require exact dependency selection can use
-`fluxprompt = "=0.2.1"` and review updates deliberately.
+Applications should commit `Cargo.lock`. Consumers that require exact dependency selection can pin a
+full version with `=` (`fluxprompt = "=x.y.z"`) and review updates deliberately.
 
 The following program is also available as [`examples/basic_detection.rs`](examples/basic_detection.rs):
 

@@ -70,7 +70,7 @@ See [configuration](configuration.md) for which fields are currently enforced.
 
 ### `SeverityLevel`
 
-`SeverityLevel` is the legacy four-level API. Prefer `SecurityLevel` for new integrations. The builder maps a legacy value to `security_level` when no explicit security level is set; runtime decisions use `security_level`.
+`SeverityLevel` is the legacy four-level API. Prefer `SecurityLevel` for new integrations. The builder and deserialization map a legacy value to `security_level` when no explicit security level is set. In a `DetectionConfig` struct literal, `Some` overrides `security_level`. `effective_security_level()` returns the level the runtime uses.
 
 ### `ResponseStrategy`
 
@@ -144,7 +144,7 @@ The lower-level result provides:
 
 `RiskLevel` values are `None`, `Low`, `Medium`, `High`, and `Critical`. The `is_injection` helper returns true for `Medium` and above.
 
-`ThreatType` values include instruction override, role playing, context confusion, encoding bypass, jailbreak, social engineering, data extraction, system prompt leak, code injection, and `Custom(String)`.
+`ThreatType` values include instruction override, role playing, context confusion, encoding bypass, jailbreak, social engineering, data extraction, system prompt leak, code injection, and `Custom(String)`. The built-in detectors do not currently emit `SystemPromptLeak` or `CodeInjection`; rules for revealing a system prompt report `DataExtraction`.
 
 `fluxprompt::types::ThreatInfo` contains the type, confidence, optional `TextSpan`, and metadata. Returned spans index the original input only when coordinates remain trustworthy; preprocessing and decoded-variant analysis omit spans and add provenance metadata instead.
 

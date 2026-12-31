@@ -33,8 +33,7 @@ Please describe the tests that you ran to verify your changes. Provide instructi
 - [ ] `cargo test --locked`
 - [ ] `cargo fmt --check`
 - [ ] `cargo clippy --locked --all-targets -- -D warnings`
-- [ ] `npx --yes markdownlint-cli2@0.23.2`
-- [ ] `python3 scripts/check_docs.py`
+- [ ] `make markdownlint`
 - [ ] `python3 scripts/check_package.py`
 - [ ] `cargo test --locked --doc`
 - [ ] `RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps`

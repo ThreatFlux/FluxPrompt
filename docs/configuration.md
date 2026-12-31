@@ -9,7 +9,7 @@ Builders do not all validate automatically. Detector constructors validate befor
 
 ## Install From crates.io
 
-FluxPrompt 0.2.1 requires Rust 1.97.1 or later:
+FluxPrompt requires Rust 1.97.1 or later:
 
 ```toml
 [dependencies]
@@ -17,7 +17,7 @@ fluxprompt = "0.2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
-Commit `Cargo.lock` in applications. Use `fluxprompt = "=0.2.1"` when policy requires an exact direct-dependency version, and review upgrades before deployment.
+Commit `Cargo.lock` in applications. Pin a full version with `fluxprompt = "=x.y.z"` when policy requires an exact direct-dependency version, and review upgrades before deployment.
 
 The `metrics` and `experimental` Cargo features are retained as compatibility no-ops for existing dependency declarations. Runtime metrics are controlled by `DetectionConfig::enable_metrics`; neither feature enables additional code.
 
@@ -74,9 +74,9 @@ fn application_policy() -> Result<DetectionConfig, Box<dyn std::error::Error>> {
 | Field | Current behavior |
 | --- | --- |
 | `security_level` | Adjusts enabled built-in categories, weights, and decision thresholds |
-| `severity_level` | Legacy compatibility metadata; the builder maps it to `security_level` when no explicit security level is set |
+| `severity_level` | Legacy input. The builder and deserialization use it only when no `security_level` is given; in a `DetectionConfig` struct literal, `Some` overrides `security_level` |
 | `response_strategy` | Selects the text returned in `mitigated_prompt` for a flagged input |
-| `pattern_config` | Selects built-in categories/custom regexes and controls case behavior and the maximum compiled pattern count |
+| `pattern_config` | Selects built-in categories/custom regexes and sets the maximum compiled pattern count. `case_sensitive` mainly affects custom regexes, because most built-in rules set `(?i)` themselves |
 | `semantic_config.enabled` | Enables extra keyword-and-structure heuristics |
 | `semantic_config.similarity_threshold` | Thresholds those extra heuristic results |
 | `semantic_config.max_context_length` | Limits the text examined by those checks |
@@ -86,6 +86,8 @@ fn application_policy() -> Result<DetectionConfig, Box<dyn std::error::Error>> {
 | `resource_config.analysis_timeout` | Wraps analysis in a cooperative Tokio timeout; it cannot preempt CPU-bound stages that do not yield |
 
 Do not set both `security_level` and legacy `severity_level`. Prefer `security_level` for new code.
+
+`DetectionConfig::default()` uses security level 5, the `Block` response strategy, a 10,000-byte input limit, a 10-second cooperative timeout, and metrics enabled. The extra keyword-and-structure checks are off.
 
 ### Fields Not Yet Enforced
 

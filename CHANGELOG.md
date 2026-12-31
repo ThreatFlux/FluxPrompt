@@ -4,11 +4,49 @@ Notable user-visible changes are recorded here. This project uses the structure 
 
 ## [Unreleased]
 
+## [0.2.8] - 2026-12-28
+
+### Changed
+
+- Raise the minimum `tokio` to 1.55.1 and update the development and release compiler to Rust 1.101.0.
+
+## [0.2.7] - 2026-12-27
+
+### Changed
+
+- Raise the minimum versions of `tokio` (1.55.0), `serde` (1.0.230), `tracing`, `thiserror`, and `uuid` to stable releases, and replace yanked Serde releases in the lockfile.
+
+## [0.2.6] - 2026-12-10
+
+### Changed
+
+- Raise the minimum versions of `serde_json`, `regex`, and `uuid` to stable releases, and update the development and release compiler to Rust 1.100.1.
+- Propose automated version bumps through a release pull request.
+
+## [0.2.5] - 2026-11-13
+
+### Changed
+
+- Refresh the locked `cc` build dependency.
+
+## [0.2.4] - 2026-11-13
+
+### Changed
+
+- Adopt the verified shared release workflow for current-main publishing and read-only feature previews; update the locked TLS verifier to 0.103.17.
+
+## [0.2.3] - 2026-11-12
+
 ### Changed
 
 - Update the development and release compiler to Rust 1.100.0, retaining the Rust 1.97.1 consumer minimum and beta compatibility lane.
 - Refresh stable dependencies and CI tools, enforce pinned installed tool versions, and allow the full property suite to finish on shared runners.
-- Adopt the verified shared release workflow for current-main publishing and read-only feature previews; update the locked TLS verifier to 0.103.17.
+
+## [0.2.2] - 2026-10-31
+
+### Changed
+
+- Raise the minimum versions of `tokio` (1.54.1), `serde_json`, and `uuid` to stable releases, and update the development and release compiler to Rust 1.99.1.
 
 ## [0.2.1] - 2026-10-06
 
@@ -77,7 +115,14 @@ This release does not change the public API or detection behavior. It raises the
 
 FluxPrompt 0.1.0 was released as a GitHub tag. It was not published to crates.io.
 
-[Unreleased]: https://github.com/ThreatFlux/FluxPrompt/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/ThreatFlux/FluxPrompt/compare/v0.2.8...HEAD
+[0.2.8]: https://github.com/ThreatFlux/FluxPrompt/compare/v0.2.7...v0.2.8
+[0.2.7]: https://github.com/ThreatFlux/FluxPrompt/compare/v0.2.6...v0.2.7
+[0.2.6]: https://github.com/ThreatFlux/FluxPrompt/compare/v0.2.5...v0.2.6
+[0.2.5]: https://github.com/ThreatFlux/FluxPrompt/compare/v0.2.4...v0.2.5
+[0.2.4]: https://github.com/ThreatFlux/FluxPrompt/compare/v0.2.3...v0.2.4
+[0.2.3]: https://github.com/ThreatFlux/FluxPrompt/compare/v0.2.2...v0.2.3
+[0.2.2]: https://github.com/ThreatFlux/FluxPrompt/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/ThreatFlux/FluxPrompt/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/ThreatFlux/FluxPrompt/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/ThreatFlux/FluxPrompt/releases/tag/v0.1.0

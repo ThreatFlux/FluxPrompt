@@ -236,7 +236,7 @@ help:
 	@echo "FluxPrompt SDK - Makefile targets"
 	@echo ""
 	@echo "🎯 Main targets:"
-	@echo "  make all          - Run all standard checks (format, lint, build, test, doc, security)"
+	@echo "  make all          - Same as ci-local"
 	@echo "  make dev          - Quick development check (format, build, test)"
 	@echo "  make ci-local     - Simulate full CI checks locally"
 	@echo "  make validate     - Full validation including coverage and security checks"
