@@ -18,7 +18,7 @@ Notable user-visible changes are recorded here. This project uses the structure 
 
 ### Changed
 
-- Raise the minimum versions of `tokio` (1.55.0), `serde` (1.0.230), `tracing`, `thiserror`, and `uuid` to stable releases, and replace yanked Serde releases in the lockfile.
+- Raise the minimum versions of `tokio` (1.55.0), `serde` (1.0.230), `tracing`, `thiserror`, and `uuid` to stable releases.
 
 ## [0.2.6] - 2026-12-10
 
@@ -26,6 +26,7 @@ Notable user-visible changes are recorded here. This project uses the structure 
 
 - Raise the minimum versions of `serde_json`, `regex`, and `uuid` to stable releases, and update the development and release compiler to Rust 1.100.1.
 - Propose automated version bumps through a release pull request.
+- Replace yanked Serde releases in the lockfile.
 
 ## [0.2.5] - 2026-11-13
 
