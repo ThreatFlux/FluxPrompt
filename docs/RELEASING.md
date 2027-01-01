@@ -57,7 +57,9 @@ For Auto Release, let the `automation/release` pull request carry the version bu
 2. stops if `Cargo.toml` is behind the latest release tag;
 3. opens or updates a release pull request with the version bump as the ThreatFlux automation App;
 4. verifies that an untagged version came from the signed merge of its matching automation release pull request, with the same base and tree as the signed proposal;
-5. once CI and Security Audit pass on the merge commit, tags it and creates the GitHub release, also if `main` has moved on by then. If a check fails there, the run names the version and fails, or only warns if both checks also started for a newer commit. The next commit that passes both checks is then tagged, or gets a release pull request for owner review if its changes require a higher version.
+5. tags the merged version and creates the GitHub release. The first run that can tag it uses the commit it ran for, once CI and Security Audit passed on that commit, also if `main` has moved on by then. That is normally the merge commit. It can be a later commit with the same version, for example if its checks finish first or if a check fails on the merge commit. If the version is too low for the changes up to a commit, that commit is not tagged, and only the run for the current `main` can open or update a release pull request with a higher version.
+
+Use `git rev-list -n 1 <tag>` to see which commit was released. If a check fails while a merged version waits for its tag, the run names the version and fails, or only warns if both checks also started for a newer commit.
 
 Refresh and re-review a release pull request if its base advances before merge. A higher version selected by manual dispatch is preserved when it covers the changes being released.
 
