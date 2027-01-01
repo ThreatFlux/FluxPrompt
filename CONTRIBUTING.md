@@ -6,7 +6,7 @@ By participating, follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report vulne
 
 ## Prerequisites
 
-- Rust 1.101.0, pinned by `rust-toolchain.toml`, with Rustfmt and Clippy;
+- the Rust toolchain pinned in `rust-toolchain.toml`, with Rustfmt and Clippy;
 - Git;
 - Python 3 for the dependency-free documentation consistency check;
 - Node.js/npm only when running Markdownlint locally;
@@ -50,7 +50,7 @@ Do not add real customer prompts, credentials, private system prompts, or unpubl
 
 ## Local Checks
 
-Run this full local validation before requesting review. It intentionally includes extra doctest and example checks beyond the primary CI job:
+Run this full local validation before requesting review:
 
 ```bash
 cargo fmt --all -- --check
@@ -59,14 +59,13 @@ cargo test --locked
 cargo test --doc --locked
 RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps
 cargo build --locked --examples
-python3 scripts/check_docs.py
-npx --yes markdownlint-cli2@0.23.3
+make markdownlint
 python3 scripts/check_package.py
 ```
 
 `make ci-local` runs the repository's local CI approximation. Inspect the Makefile and GitHub workflows when exact parity matters; security and coverage tools may require separate installation and can take longer.
 
-`make hooks-install` installs the repository's pre-push `make ci-local` gate for the current worktree. The development toolchain is Rust 1.101.0; Rust 1.97.1 remains the minimum supported version and has its own compatibility check.
+`make hooks-install` installs the repository's pre-push `make ci-local` gate for the current worktree. The minimum supported version is Rust 1.97.1 (`rust-version` in `Cargo.toml`); CI checks it separately, and `make msrv` runs the same check locally.
 
 Useful focused commands:
 

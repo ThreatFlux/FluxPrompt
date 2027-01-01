@@ -33,6 +33,8 @@ The main modules are:
 | `custom_config` | Serializable configuration wrapper and advanced metadata |
 | `config_builder` | Builder for `CustomConfig` and its metadata |
 | `features` | Serializable feature descriptors used by custom configurations |
+| `error` | `FluxPromptError` and the crate `Result` alias |
+| `utils` | Text and regular-expression helpers |
 
 ## Construction
 

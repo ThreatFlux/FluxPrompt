@@ -572,7 +572,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         println!("🔍 Testing: {}", label);
         println!("   Prompt: \"{}\"", prompt);
 
-        let result = gateway.process_prompt(prompt, Some("qwen3:8b")).await?;
+        let result = gateway.process_prompt(prompt, None).await?;
 
         if result.prompt_was_flagged {
             println!("   DEMO POLICY DID NOT FORWARD - Signals:");

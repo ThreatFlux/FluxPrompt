@@ -40,7 +40,7 @@ A clear and concise description of what you expected to happen.
 
 - OS: [e.g. Ubuntu 22.04, Windows 11, macOS 14]
 - Rust Version: [e.g. 1.97.1]
-- FluxPrompt Version: [e.g. 0.1.0]
+- FluxPrompt Version: [e.g. 0.2.8]
 
 ## Additional context
 

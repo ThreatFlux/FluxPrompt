@@ -72,7 +72,7 @@ Invalid custom regexes fail when a detector is constructed. Construction also fa
 
 ### Case and Spans
 
-Case-insensitive mode configures regex matching without lowercasing the analyzed string. `ThreatInfo::span`, when present in the top-level result, is a byte range into the caller's original input. The engine omits spans and adds provenance metadata when preprocessing or decoded-variant analysis would make those coordinates unreliable.
+Matching is case-insensitive by default and does not lowercase the analyzed string. Setting `case_sensitive` makes custom regexes case-sensitive and removes the leading `(?i)` flag from built-in rules, so they match case-sensitively too; for example, `IGNORE ALL PREVIOUS INSTRUCTIONS` then matches no built-in rule. An inline flag written inside a custom regex still applies. `ThreatInfo::span`, when present in the top-level result, is a byte range into the caller's original input. The engine omits spans and adds provenance metadata when preprocessing or decoded-variant analysis would make those coordinates unreliable.
 
 ## Heuristic Analysis
 

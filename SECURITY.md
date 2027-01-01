@@ -4,7 +4,7 @@
 
 FluxPrompt is an early-stage project. Security fixes are made on the `main` branch and, when maintainers publish a release, in a new release. Older tags may not receive backports.
 
-The crate is not currently published on crates.io. GitHub tags and repository commits are the authoritative public source versions.
+Releases are published on [crates.io](https://crates.io/crates/fluxprompt) from the matching GitHub tag.
 
 ## Report Privately
 
@@ -21,7 +21,7 @@ If email transport does not meet your confidentiality needs, send a minimal requ
 
 Provide enough information to reproduce and assess the report:
 
-- FluxPrompt tag or full commit SHA;
+- FluxPrompt version, tag, or full commit SHA;
 - Rust version, target, enabled Cargo features, and relevant configuration;
 - affected component or API;
 - minimal input and reproduction steps;

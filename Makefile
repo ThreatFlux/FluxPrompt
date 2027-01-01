@@ -21,13 +21,13 @@ hooks-install:
 install-tools:
 	@echo "📦 Installing required tools..."
 	@cargo install --locked cargo-audit --version 0.23.0
-	@cargo install --locked cargo-outdated --version 0.19.0
-	@cargo install --locked cargo-deny --version 0.20.2
-	@cargo install --locked cargo-llvm-cov --version 0.9.1
+	@cargo install --locked cargo-outdated --version 0.20.0
+	@cargo install --locked cargo-deny --version 0.22.3
+	@cargo install --locked cargo-llvm-cov --version 0.9.4
 	@cargo install --locked cargo-deadlinks --version 0.8.1
 	@cargo install --locked cargo-geiger --version 0.14.0
-	@cargo install --locked cargo-supply-chain --version 0.3.8
-	@cargo install --locked cargo-semver-checks --version 0.51.0
+	@cargo install --locked cargo-supply-chain --version 0.3.9
+	@cargo install --locked cargo-semver-checks --version 0.52.0
 	@cargo install --locked cargo-cyclonedx --version 0.5.10
 	@echo "✅ Tools installed"
 
@@ -170,11 +170,11 @@ bench:
 msrv:
 	@echo "🦀 Checking MSRV ($(RUST_MSRV))..."
 	@if rustup toolchain list | grep -q "$(RUST_MSRV)"; then \
-		cargo +$(RUST_MSRV) check --locked --all-targets; \
+		RUSTFLAGS="-D warnings" cargo +$(RUST_MSRV) check --locked --all-targets; \
 	else \
 		echo "⚠️  MSRV toolchain $(RUST_MSRV) not installed. Installing..."; \
 		rustup toolchain install $(RUST_MSRV) --component rustfmt,clippy; \
-		cargo +$(RUST_MSRV) check --locked --all-targets; \
+		RUSTFLAGS="-D warnings" cargo +$(RUST_MSRV) check --locked --all-targets; \
 	fi
 	@echo "✅ MSRV check complete"
 
@@ -236,7 +236,7 @@ help:
 	@echo "FluxPrompt SDK - Makefile targets"
 	@echo ""
 	@echo "🎯 Main targets:"
-	@echo "  make all          - Run all standard checks (format, lint, build, test, doc, security)"
+	@echo "  make all          - Same as ci-local"
 	@echo "  make dev          - Quick development check (format, build, test)"
 	@echo "  make ci-local     - Simulate full CI checks locally"
 	@echo "  make validate     - Full validation including coverage and security checks"
